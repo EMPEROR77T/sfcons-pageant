@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SFCONS Pageantry Registration</title>
+    <style>
+        :root {
+            var(--glass-bg): rgba(255, 255, 255, 0.03);
+            var(--glass-border): rgba(255, 255, 255, 0.08);
+            --accent: #00f2fe;
+            --liquid: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
+        }
+
+        body {
+            margin: 0;
+            background: #080c16; 
+            color: white;
+            font-family: 'Segoe UI', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            overflow: hidden; 
+        }
+
+        /* 3D Liquid Animated Background */
+        .bg-blob-1 {
+            position: absolute;
+            top: -10%; left: -10%;
+            width: 50vw; height: 50vw;
+            background: var(--liquid);
+            filter: blur(100px);
+            border-radius: 50%;
+            z-index: -1;
+            animation: move1 20s infinite alternate cubic-bezier(0.4, 0, 0.2, 1);
+            opacity: 0.6;
+        }
+
+        .bg-blob-2 {
+            position: absolute;
+            bottom: -20%; right: -10%;
+            width: 40vw; height: 40vw;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            filter: blur(120px);
+            border-radius: 50%;
+            z-index: -1;
+            animation: move2 15s infinite alternate cubic-bezier(0.4, 0, 0.2, 1);
+            opacity: 0.5;
+        }
+
+        @keyframes move1 {
+            from { transform: translate(0, 0) scale(1); }
+            to { transform: translate(20vw, 10vh) scale(1.2); }
+        }
+
+        @keyframes move2 {
+            from { transform: translate(0, 0) scale(1); }
+            to { transform: translate(-20vw, -10vh) scale(1.1); }
+        }
+
+        /* Premium Slick Glass Card */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(35px);
+            -webkit-backdrop-filter: blur(35px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 24px;
+            padding: 35px;
+            width: 100%;
+            max-width: 500px;
+            max-height: 85vh;
+            overflow-y: auto;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.1);
+            position: relative;
+        }
+
+        .glass-card::-webkit-scrollbar { width: 4px; }
+        .glass-card::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 10px; }
+
+        h2 { text-align: center; color: var(--accent); margin-top: 0; font-weight: 300; letter-spacing: 2px;}
+        label { display: block; margin-top: 15px; font-size: 13px; color: rgba(255,255,255,0.7); text-transform: uppercase; letter-spacing: 1px;}
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            color: white;
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            background: rgba(0, 0, 0, 0.4);
+        }
+
+        textarea { height: 90px; resize: none; }
+
+        .btn {
+            width: 100%;
+            padding: 16px;
+            margin-top: 30px;
+            border: none;
+            border-radius: 12px;
+            background: var(--liquid);
+            color: white;
+            font-weight: bold;
+            font-size: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 10px 20px rgba(0, 242, 254, 0.2);
+        }
+
+        .btn:hover { 
+            transform: translateY(-2px); 
+            box-shadow: 0 15px 25px rgba(0, 242, 254, 0.4); 
+        }
+
+        #payment-section { display: none; text-align: center; animation: fadeIn 0.6s ease forwards; }
+        
+        .account-box {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--accent);
+            padding: 25px;
+            border-radius: 16px;
+            margin: 25px 0;
+            box-shadow: inset 0 0 20px rgba(0, 242, 254, 0.05);
+        }
+
+        .account-box p { margin: 8px 0; font-size: 15px; }
+        .account-box b { color: var(--accent); font-size: 18px; letter-spacing: 1px; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* The Updated Visible Watermark */
+        .watermark {
+            text-align: center;
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.4); /* Much more visible now */
+            margin-top: 25px;
+            letter-spacing: 3px;
+            pointer-events: none;
+            text-transform: uppercase;
+            text-shadow: 0 0 8px rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-blob-1"></div>
+    <div class="bg-blob-2"></div>
+
+    <div class="glass-card">
+        <div id="form-section">
+            <h2>SFCONS 2026</h2>
+            <p style="text-align: center; font-size: 12px; color: rgba(255,255,255,0.6); margin-bottom: 25px;">Complete details to unlock payment</p>
+            
+            <form id="pageantForm">
+                <label>Full Name</label>
+                <input type="text" placeholder="Enter full name" required>
+
+                <div style="display: flex; gap: 15px;">
+                    <div style="flex: 1;">
+                        <label>Age</label>
+                        <input type="number" placeholder="Years" required>
+                    </div>
+                    <div style="flex: 1;">
+                        <label>Gender</label>
+                        <select required>
+                            <option value="">Select</option>
+                            <option>Male</option>
+                            <option>Female</option>
+                        </select>
+                    </div>
+                </div>
+
+                <label>Height (Cm/Ft)</label>
+                <input type="text" placeholder="e.g. 175cm or 5'9" required>
+
+                <label>Religion</label>
+                <select required>
+                    <option value="">Select Religion</option>
+                    <option>Christianity</option>
+                    <option>Muslim</option>
+                    <option>Pegan</option>
+                    <option>Hinduism</option>
+                </select>
+
+                <label>Hobbies</label>
+                <input type="text" placeholder="What do you enjoy doing?" required>
+
+                <div style="display: flex; gap: 15px;">
+                    <div style="flex: 1;">
+                        <label>One Like</label>
+                        <input type="text" placeholder="I like..." required>
+                    </div>
+                    <div style="flex: 1;">
+                        <label>One Dislike</label>
+                        <input type="text" placeholder="I dislike..." required>
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 15px;">
+                    <div style="flex: 1;">
+                        <label>Fav Colour</label>
+                        <input type="text" placeholder="Color" required>
+                    </div>
+                    <div style="flex: 1;">
+                        <label>Fav Food</label>
+                        <input type="text" placeholder="Food" required>
+                    </div>
+                </div>
+
+                <label>Why should you be the winner?</label>
+                <textarea required placeholder="Tell us your motivation..."></textarea>
+
+                <label>What makes you unique from others?</label>
+                <textarea required placeholder="Your special quality..."></textarea>
+
+                <label>How will you lead and publicize SFCONS/Nursing?</label>
+                <textarea required placeholder="Your vision for the post..."></textarea>
+
+                <button type="submit" class="btn">Proceed to Payment</button>
+                
+                <div class="watermark">Powered by Emperor</div>
+            </form>
+        </div>
+
+        <div id="payment-section">
+            <h2>Payment Required</h2>
+            <p style="color: rgba(255,255,255,0.8); font-size: 14px;">Your registration details have been securely saved.</p>
+            <p style="font-size: 16px; margin-top: 20px;">Please transfer exactly <b style="color: var(--accent); font-size: 22px;">₦3,000</b> to:</p>
+
+            <div class="account-box">
+                <p>Bank Name<br><b>OPay</b></p>
+                <p style="margin-top: 15px;">Account Number<br><b>[Insert 10-Digit Number]</b></p>
+                <p style="margin-top: 15px;">Account Name<br><b>Anietie Ulu Angel</b></p>
+            </div>
+
+            <p style="font-size: 13px; color: rgba(255,255,255,0.6); line-height: 1.5;">Take a screenshot of your successful transfer and send it to the SFCONS organizers on WhatsApp to confirm your spot.</p>
+            <button class="btn" onclick="location.reload()">Return Home</button>
+            
+            <div class="watermark">Powered by Emperor</div>
+        </div>
+    </div>
+
+    <script>
+        const regForm = document.getElementById('pageantForm');
+        const formSec = document.getElementById('form-section');
+        const paySec = document.getElementById('payment-section');
+
+        regForm.onsubmit = (e) => {
+            e.preventDefault();
+            formSec.style.display = 'none';
+            paySec.style.display = 'block';
+            document.querySelector('.glass-card').scrollTo({ top: 0, behavior: 'smooth' });
+        };
+    </script>
+</body>
+</html>
